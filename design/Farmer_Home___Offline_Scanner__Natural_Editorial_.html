@@ -1,0 +1,341 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farmer Home &amp; Offline Scanner (Natural Editorial) — CropCycle AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="64e122c6156390fb===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-forest-green': '#1B4332',
+        'warm-harvest-amber': '#D97706',
+        'clean-sage': '#D8F3DC',
+        'off-white': '#F8FAFC',
+        'dark-slate': '#0F172A',
+        'slate-muted': '#334155',
+        'light-primary': '#1B4332',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D8F3DC',
+        'light-on-primary-container': '#092012',
+        'light-secondary': '#D97706',
+        'light-on-secondary': '#0F172A',
+        'light-secondary-container': '#FFEDE3',
+        'light-on-secondary-container': '#4D2600',
+        'light-tertiary': '#274E3D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#CFFBE2',
+        'light-on-tertiary-container': '#002114',
+        'light-surface': '#F8FAFC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF1F3',
+        'light-surface-container': '#E0E3E5',
+        'light-surface-container-high': '#DDE4DE',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#334155',
+        'light-outline': '#5C5F61',
+        'light-outline-variant': '#C4C7C9',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-warning': '#B56100',
+        'light-on-warning': '#060606',
+        'light-warning-container': '#FFEDE3',
+        'light-on-warning-container': '#4D2600',
+        'light-success': '#1B4332',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#D8F3DC',
+        'light-on-success-container': '#092012',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="relative min-h-screen max-w-[390px] mx-auto bg-light-surface flex flex-col justify-between pb-24 overflow-hidden">
+
+    <!-- Subtle Natural Linen & Sunlit Botanical Texture Backdrop -->
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrA0yXncEt9j8llptsw5XgU2JW1vKHf03hzFKkr93YSgUx9KcKTPhQ9sU9z6n0knxvmx8xrst-_kxCytbaF1Z_-YUyRZ5jwt0oZQx-Bo522EHoGYEIWdTGOfvmYpn2TZ7pMrqz9Pd90P6aBKsMJvZjsnD-w8KftuBLAVhLkqjqJJh6v1pKLNgoq-PRJX-3Iz_adIJkmTsn5IY_uaVVMF-N0VGtcUjoC7KRHTEQosW01AACn0Yrc_O7uELosBM-od-Jk" alt aria-hidden="true" class="absolute inset-0 w-full h-full object-cover opacity-35 pointer-events-none" data-stitch-original-src="3cc194698263e644===../../images/natgeo_natural_texture.jpg">
+
+    <!-- Top Bar -->
+    <header class="sticky top-0 z-20 bg-light-surface/95 border-b border-light-outline-variant px-page-margin py-gutter-md flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <!-- Location & Offline Badge -->
+        <div class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container">
+          <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Offline ready" class="inline-block w-2.5 h-2.5 rounded-full bg-light-primary shrink-0"></span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Kathua, J&amp;K • Offline Ready</span>
+        </div>
+
+        <!-- Regional Language Switcher -->
+        <div role="group" aria-label="Language switcher" class="inline-flex items-center rounded-full bg-light-surface-container-lowest border border-light-outline-variant p-0.5">
+          <button type="button" data-lang="en" class="lang-btn px-gutter-sm py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">EN</span>
+          </button>
+          <button type="button" data-lang="hi" class="lang-btn px-gutter-sm py-1 rounded-full text-light-on-surface-variant font-label text-label-sm transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">हिं</span>
+          </button>
+          <button type="button" data-lang="pa" class="lang-btn px-gutter-sm py-1 rounded-full text-light-on-surface-variant font-label text-label-sm transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">ਪੰ</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Weather & Soil Humidity Summary Pill -->
+      <div class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant">
+        <div class="flex items-center gap-gutter-xs text-light-on-surface">
+          <span class="material-symbols-outlined text-[18px] text-light-secondary" aria-hidden="true">wb_sunny</span>
+          <span class="font-label text-label-md tabular-nums" data-design-text-token="label-md">29°C Clear</span>
+        </div>
+        <span class="text-light-outline-variant" aria-hidden="true">|</span>
+        <div class="flex items-center gap-gutter-xs text-light-on-surface">
+          <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">water_drop</span>
+          <span class="font-label text-label-md tabular-nums" data-design-text-token="label-md">68% Soil Humidity</span>
+        </div>
+        <span class="text-light-outline-variant" aria-hidden="true">|</span>
+        <div class="flex items-center gap-gutter-xs text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">air</span>
+          <span class="font-label text-label-md tabular-nums" data-design-text-token="label-md">12 km/h</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-10 flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- National Geographic Style Natural Preface Header -->
+      <section aria-label="Field preface" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
+        <!-- Editorial Field Photo with Signature Amber Frame Accent -->
+        <div class="relative h-36 border-b-4 border-light-secondary">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCGKNQ-4riUAIaIGd7MiPDw_IAM1HOFUjetfClXx4MNQdfKY3zXdIl1ezPA3rfEe_PCVt4zZXDKz3xwBYnz6USh8zAxe5bX-Trr9k9MlbTK5W6DbwOwtHhA-M0rMpiGQ89boSz040G_DxcKXO3wV7akRqaqspP1KGcaH20TfWbyZ8yDmNCZyULhYrZkXo4ZIHKUfYAksqe_eyhd5G8ZKKA_-OAH3yu3FQhNCwPVvXZneVbL4yKKvVZkDIgjJNNmA7qBfdZN" alt="Morning sunlight over green maize fields in Kathua Valley" class="w-full h-full object-cover block" data-stitch-original-src="22ef9f88f483d55f===../../images/natgeo_maize_field_preface.jpg">
+          <div class="absolute bottom-2.5 left-3 inline-flex items-center gap-gutter-xs px-gutter-md py-1 rounded-full bg-light-surface-container-lowest/95 border border-light-outline-variant">
+            <span class="w-2 h-3 bg-light-secondary inline-block rounded-sm" aria-hidden="true"></span>
+            <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">KATHUA FIELD PREFACE • PLOT 4B</span>
+          </div>
+        </div>
+
+        <!-- Soothing Editorial Intro + Central Camera CTA -->
+        <div class="p-gutter-lg flex flex-col gap-gutter-md">
+          <div>
+            <h1 id="hero-greeting" class="font-headline text-headline-lg-mobile text-light-on-surface" data-design-text-token="headline-lg-mobile">Living Soil, Healthy Harvest</h1>
+            <p id="hero-sub" class="font-body text-body-md text-light-on-surface-variant text-pretty mt-1" data-design-text-token="body-md">
+              Examine leaves gently in morning light to protect your maize crop and certify clean post-harvest residue.
+            </p>
+          </div>
+
+          <a href="#scan-camera" id="scan-cta" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-md bg-light-primary text-light-on-primary p-gutter-lg flex items-center justify-between gap-gutter-md hover:bg-light-tertiary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+            <div class="flex items-center gap-gutter-md">
+              <!-- Custom SVG: Smartphone scanning a plant leaf -->
+              <div class="w-14 h-14 rounded-md bg-light-tertiary flex items-center justify-center border border-light-primary-container shrink-0">
+                <svg width="36" height="36" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                  <rect x="13" y="4" width="22" height="40" rx="4" stroke="#D8F3DC" stroke-width="2.5"></rect>
+                  <line x1="20" y1="8" x2="28" y2="8" stroke="#D8F3DC" stroke-width="2" stroke-linecap="round"></line>
+                  <path d="M24 31C29.5 31 32 26.5 32 21C26.5 21 22 23.5 22 29C22 29.7 22.1 30.4 22.3 31H24Z" fill="#D8F3DC"></path>
+                  <path d="M24 31V24" stroke="#1B4332" stroke-width="2" stroke-linecap="round"></path>
+                  <path d="M16 18H20M28 18H32M16 34H20M28 34H32" stroke="#D97706" stroke-width="2.5" stroke-linecap="round"></path>
+                </svg>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <h2 id="scan-cta-title" class="font-title text-title-lg text-light-on-primary" data-design-text-token="title-lg">Scan Leaf or Weed</h2>
+                <span id="scan-cta-desc" class="font-body text-body-md text-light-primary-container" data-design-text-token="body-md">Offline AI • Instant field check</span>
+              </div>
+            </div>
+            <span class="w-10 h-10 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">photo_camera</span>
+            </span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Quick-Access Status Cards -->
+      <section aria-label="Field and residue status" class="flex flex-col gap-gutter-md">
+        <!-- Card 1: My Field Health -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">psychiatry</span>
+              <h3 id="health-card-title" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">My Field Health</h3>
+            </div>
+            <span class="font-label text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">2h ago</span>
+          </header>
+
+          <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Maize • Plot 4B</span>
+              <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Treatment &amp; containment active</span>
+            </div>
+            <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-error-container text-light-on-error-container font-label">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">pest_control</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Fall Armyworm</span>
+            </span>
+          </div>
+        </article>
+
+        <!-- Card 2: Post-Harvest Residue Tag -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">recycling</span>
+              <h3 id="residue-card-title" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Post-Harvest Residue Tag</h3>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+          </header>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Plot 2A (Wheat Straw)</span>
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-success-container text-light-on-success-container font-label">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Verified Clean</span>
+              </span>
+            </div>
+
+            <div class="flex flex-col items-start gap-gutter-xs pt-gutter-sm border-t border-light-surface-container">
+              <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Plot 4B (Maize Stover)</span>
+              <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-warning-container text-light-on-warning-container font-label">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">warning</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Contaminated – Compost Only</span>
+              </span>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav aria-label="Primary mobile navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-sm py-gutter-sm grid grid-cols-4 items-center">
+      <a href="#home" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded text-light-primary">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="#scan" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded text-light-on-surface-variant hover:text-light-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">photo_camera</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Scan</span>
+      </a>
+      <a href="#spread-map" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded text-light-on-surface-variant hover:text-light-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">map</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Spread Map</span>
+      </a>
+      <a href="#residue-market" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded text-light-on-surface-variant hover:text-light-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">storefront</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Residue Market</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      var copy = {
+        en: {
+          greeting: 'Living Soil, Healthy Harvest',
+          scanTitle: 'Scan Leaf or Weed',
+          scanDesc: 'Offline AI • Instant field check',
+          healthTitle: 'My Field Health',
+          residueTitle: 'Post-Harvest Residue Tag'
+        },
+        hi: {
+          greeting: 'जीवंत मिट्टी, स्वस्थ फसल',
+          scanTitle: 'पत्ती या खरपतवार स्कैन करें',
+          scanDesc: 'ऑफ़लाइन AI • तुरंत जांच',
+          healthTitle: 'मेरे खेत का स्वास्थ्य',
+          residueTitle: 'फसल अवशेष टैग'
+        },
+        pa: {
+          greeting: 'ਜੀਵੰਤ ਮਿੱਟੀ, ਸਿਹਤਮੰਦ ਫ਼ਸਲ',
+          scanTitle: 'ਪੱਤਾ ਜਾਂ ਨਦੀਨ ਸਕੈਨ ਕਰੋ',
+          scanDesc: 'ਔਫਲਾਈਨ AI • ਤੁਰੰਤ ਜਾਂਚ',
+          healthTitle: 'ਮੇਰੇ ਖੇਤ ਦੀ ਸਿਹਤ',
+          residueTitle: 'ਪਰਾਲੀ ਸੁਰੱਖਿਆ ਟੈਗ'
+        }
+      };
+
+      var btns = document.querySelectorAll('.lang-btn');
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var lang = btn.getAttribute('data-lang');
+          btns.forEach(function (b) {
+            b.classList.remove('bg-light-primary', 'text-light-on-primary');
+            b.classList.add('text-light-on-surface-variant');
+          });
+          btn.classList.add('bg-light-primary', 'text-light-on-primary');
+          btn.classList.remove('text-light-on-surface-variant');
+          var t = copy[lang] || copy.en;
+          document.getElementById('hero-greeting').textContent = t.greeting;
+          document.getElementById('scan-cta-title').textContent = t.scanTitle;
+          document.getElementById('scan-cta-desc').textContent = t.scanDesc;
+          document.getElementById('health-card-title').textContent = t.healthTitle;
+          document.getElementById('residue-card-title').textContent = t.residueTitle;
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

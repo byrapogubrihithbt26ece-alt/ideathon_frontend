@@ -1,0 +1,252 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Diagnosis &amp; Residue Routing — CropCycle AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="64e122c6156390fb===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-forest-green': '#1B4332',
+        'warm-harvest-amber': '#D97706',
+        'clean-sage': '#D8F3DC',
+        'off-white': '#F8FAFC',
+        'dark-slate': '#0F172A',
+        'slate-muted': '#334155',
+        'light-primary': '#1B4332',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D8F3DC',
+        'light-on-primary-container': '#092012',
+        'light-secondary': '#D97706',
+        'light-on-secondary': '#0F172A',
+        'light-secondary-container': '#FFEDE3',
+        'light-on-secondary-container': '#4D2600',
+        'light-tertiary': '#274E3D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#CFFBE2',
+        'light-on-tertiary-container': '#002114',
+        'light-surface': '#F8FAFC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF1F3',
+        'light-surface-container': '#E0E3E5',
+        'light-surface-container-high': '#DDE4DE',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#334155',
+        'light-outline': '#5C5F61',
+        'light-outline-variant': '#C4C7C9',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-warning': '#B56100',
+        'light-on-warning': '#060606',
+        'light-warning-container': '#FFEDE3',
+        'light-on-warning-container': '#4D2600',
+        'light-success': '#1B4332',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#D8F3DC',
+        'light-on-success-container': '#092012',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-light-surface flex flex-col">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Go back to Home" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        </button>
+        <div>
+          <h1 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">AI Diagnosis</h1>
+          <p class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Kathua • Plot 4B Maize</p>
+        </div>
+      </div>
+
+      <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md" data-design-text-token="label-md">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">offline_pin</span>
+        <span>Offline AI</span>
+      </span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Top Half: Captured Photo with AI Bounding-Box Overlay -->
+      <section aria-label="Captured leaf analysis" class="relative rounded-lg overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAavrWcG7Kwfq-wUnbzGNjfzQR1USdiVHkOCR40ZIrthlcVnmI5ei5zKTanzCbhgerXBRKrFHqNNKkJXjQccdiKC2gM0YAxgidg9vqYmvuftUW7FDOrzI4wpGNUbaMHMmjjaVSEO7Dh5CeurIk_SlBJjlXO9wgbmpdAb929da8RxHJILgecEvCPdiiGd9GMg___FCYue08Ycr-bwx32h9N_5gj6vqgfcl6t6tcpN6SbF7_QfAVarv7TFyDnFr4hIwKpUQ" alt="Captured maize leaf showing Fall Armyworm feeding damage" class="w-full h-60 object-cover block" data-stitch-original-src="0e27f9a4048e189b===../../images/maize_fall_armyworm_leaf.jpg">
+
+        <!-- Red Warning Tag (Top-Left) -->
+        <div class="absolute top-3 left-3">
+          <span data-component-id="badge-error-solid" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-error text-light-on-error font-label shadow-sm">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">warning</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Invasive Pest Alert</span>
+          </span>
+        </div>
+
+        <!-- AI Bounding Box Overlay -->
+        <div class="absolute top-14 left-12 right-10 bottom-8 border-2 border-light-error rounded-sm pointer-events-none">
+          <div class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 bg-light-error text-light-on-error rounded-br-sm">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Fall Armyworm</span>
+            <span class="font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">94% Confidence</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Middle Section: Regional Treatment Advice + Audio Listen Button -->
+      <section aria-label="Regional treatment advice" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Step-by-Step Treatment</h2>
+            <p class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Kathua Advisory • Hindi / Dogri / EN</p>
+          </div>
+
+          <button id="listen-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label hover:bg-light-tertiary transition-colors duration-state-change">
+            <span id="listen-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">volume_up</span>
+            <span id="listen-label" data-design-text-token="label-lg">Listen</span>
+          </button>
+        </div>
+
+        <ol class="flex flex-col gap-gutter-md">
+          <li class="flex items-start gap-gutter-md">
+            <span class="w-7 h-7 rounded-full bg-light-primary-container text-light-on-primary-container font-mono text-mono-md flex items-center justify-center shrink-0 tabular-nums" data-design-text-token="mono-md">1</span>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Isolate affected whorl rows</span>
+              <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Hand-crush visible larvae and mark infected plants with a cloth flag.</span>
+            </div>
+          </li>
+
+          <li class="flex items-start gap-gutter-md">
+            <span class="w-7 h-7 rounded-full bg-light-primary-container text-light-on-primary-container font-mono text-mono-md flex items-center justify-center shrink-0 tabular-nums" data-design-text-token="mono-md">2</span>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Apply Neem Oil or Emamectin</span>
+              <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Spray 5 ml neem oil per liter directly into leaf whorls before 9 AM.</span>
+            </div>
+          </li>
+
+          <li class="flex items-start gap-gutter-md">
+            <span class="w-7 h-7 rounded-full bg-light-primary-container text-light-on-primary-container font-mono text-mono-md flex items-center justify-center shrink-0 tabular-nums" data-design-text-token="mono-md">3</span>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Do not feed stover to livestock</span>
+              <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Post-spray residue is unsafe for cattle fodder; route to biogas below.</span>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Bottom Highlight Card (The Core Link): Residue Fate Tag + One-Tap Routing -->
+      <section aria-label="Residue fate routing">
+        <div role="alert" data-component-id="alert-warning" data-component-type="alert" data-component-variant="warning" class="rounded-lg bg-light-warning-container border-2 border-light-secondary p-gutter-lg flex flex-col gap-gutter-md text-light-on-warning-container">
+          <div class="flex items-start gap-gutter-md">
+            <span class="material-symbols-outlined text-[26px] shrink-0 text-light-on-warning-container" aria-hidden="true">warning</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-md text-light-on-warning-container" data-design-text-token="headline-md">Residue Fate Tag: Contaminated</h2>
+              <p class="font-body text-body-md text-light-on-warning-container" data-design-text-token="body-md">
+                This crop residue cannot be sold for cattle feed due to Fall Armyworm infestation and pesticide treatment.
+              </p>
+            </div>
+          </div>
+
+          <button id="route-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[52px] px-gutter-lg py-gutter-md rounded bg-light-primary text-light-on-primary font-label hover:bg-light-tertiary transition-colors duration-state-change text-left">
+            <span class="material-symbols-outlined text-[22px] shrink-0" aria-hidden="true">local_shipping</span>
+            <span id="route-btn-label" data-design-text-token="label-lg">Route to Local Biogas / Controlled Composting Buyer (3.2 km away)</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var listenBtn = document.getElementById('listen-btn');
+      var listenLabel = document.getElementById('listen-label');
+      var listenIcon = document.getElementById('listen-icon');
+      var playing = false;
+      listenBtn.addEventListener('click', function () {
+        playing = !playing;
+        listenLabel.textContent = playing ? 'Playing Audio...' : 'Listen';
+        listenIcon.textContent = playing ? 'pause_circle' : 'volume_up';
+      });
+
+      var routeBtn = document.getElementById('route-btn');
+      var routeLabel = document.getElementById('route-btn-label');
+      routeBtn.addEventListener('click', function () {
+        routeLabel.textContent = 'Routed to Kathua BioPower Plant (3.2 km) • ₹340/qtl';
+      });
+    })();
+  </script>
+
+
+</body></html>

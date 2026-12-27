@@ -1,0 +1,327 @@
+@import "tailwindcss";
+
+@theme {
+  /* Core Stitch Brand & Natural Editorial Tokens */
+  --color-deep-forest-green: #1B4332;
+  --color-warm-harvest-amber: #D97706;
+  --color-clean-sage: #D8F3DC;
+  --color-off-white: #F8FAFC;
+  --color-dark-slate: #0F172A;
+  --color-slate-muted: #334155;
+
+  --color-light-primary: var(--theme-primary, #1B4332);
+  --color-light-on-primary: var(--theme-on-primary, #FFFFFF);
+  --color-light-primary-container: var(--theme-primary-container, #D8F3DC);
+  --color-light-on-primary-container: var(--theme-on-primary-container, #092012);
+  --color-light-secondary: var(--theme-secondary, #D97706);
+  --color-light-on-secondary: var(--theme-on-secondary, #0F172A);
+  --color-light-secondary-container: var(--theme-secondary-container, #FFEDE3);
+  --color-light-on-secondary-container: var(--theme-on-secondary-container, #4D2600);
+  --color-light-tertiary: var(--theme-tertiary, #274E3D);
+  --color-light-on-tertiary: var(--theme-on-tertiary, #FFFFFF);
+  --color-light-tertiary-container: var(--theme-tertiary-container, #CFFBE2);
+  --color-light-on-tertiary-container: var(--theme-on-tertiary-container, #002114);
+  --color-light-surface: var(--theme-surface, #F8FAFC);
+  --color-light-surface-container-lowest: var(--theme-surface-container-lowest, #FFFFFF);
+  --color-light-surface-container-low: var(--theme-surface-container-low, #EFF1F3);
+  --color-light-surface-container: var(--theme-surface-container, #E0E3E5);
+  --color-light-surface-container-high: var(--theme-surface-container-high, #DDE4DE);
+  --color-light-on-surface: var(--theme-on-surface, #0F172A);
+  --color-light-on-surface-variant: var(--theme-on-surface-variant, #334155);
+  --color-light-outline: var(--theme-outline, #5C5F61);
+  --color-light-outline-variant: var(--theme-outline-variant, #C4C7C9);
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #410002;
+  --color-light-warning: var(--theme-warning, #B56100);
+  --color-light-on-warning: var(--theme-on-warning, #060606);
+  --color-light-warning-container: var(--theme-warning-container, #FFEDE3);
+  --color-light-on-warning-container: var(--theme-on-warning-container, #4D2600);
+  --color-light-success: var(--theme-success, #1B4332);
+  --color-light-on-success: var(--theme-on-success, #FFFFFF);
+  --color-light-success-container: var(--theme-success-container, #D8F3DC);
+  --color-light-on-success-container: var(--theme-on-success-container, #092012);
+
+  /* Landing Page Documentary Editorial Tokens */
+  --color-editorial-charcoal: #0e1410;
+  --color-editorial-paper: #f4f0e6;
+  --color-editorial-ink: #111813;
+  --color-harvest-amber: #E0A526;
+  --color-harvest-amber-hover: #f0b83a;
+
+  /* Typography */
+  --font-display: "Wix Madefor Display", sans-serif;
+  --font-headline: "Wix Madefor Display", sans-serif;
+  --font-title: "Instrument Sans", sans-serif;
+  --font-body: "Instrument Sans", sans-serif;
+  --font-label: "Instrument Sans", sans-serif;
+  --font-mono: "Source Code Pro", monospace;
+  /* Editorial serif falls back cleanly to Devanagari & Gurmukhi so Hindi, Dogri, and Punjabi headlines stay legible and unbroken */
+  --font-editorial-serif: "Fraunces", "Noto Sans Devanagari", "Noto Sans Gurmukhi", Georgia, serif;
+  --font-editorial-sans: "Instrument Sans", "Noto Sans Devanagari", "Noto Sans Gurmukhi", system-ui, sans-serif;
+
+  /* Spacing tokens */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 12px;
+  --spacing-gutter-lg: 16px;
+  --spacing-gutter-xl: 24px;
+  --spacing-section: 32px;
+  --spacing-page-margin: 16px;
+
+  /* Border Radii */
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  /* Motion */
+  --transition-duration-state-change: 100ms;
+  --transition-duration-surface-enter: 200ms;
+  --transition-timing-function-state-change: ease-out;
+  --transition-timing-function-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Stitch Residue-to-Value Quick Market Scoped Palette */
+.market-theme {
+  --theme-primary: #1D4ED8;
+  --theme-on-primary: #FFFFFF;
+  --theme-primary-container: #DBEAFE;
+  --theme-on-primary-container: #09090B;
+  --theme-secondary: #F97316;
+  --theme-on-secondary: #09090B;
+  --theme-secondary-container: #FFEDD5;
+  --theme-on-secondary-container: #7C2D12;
+  --theme-tertiary: #1E40AF;
+  --theme-on-tertiary: #FFFFFF;
+  --theme-surface: #FFFFFF;
+  --theme-surface-container-lowest: #FFFFFF;
+  --theme-surface-container-low: #F1F5F9;
+  --theme-surface-container: #E2E8F0;
+  --theme-on-surface: #09090B;
+  --theme-on-surface-variant: #3F3F46;
+  --theme-outline-variant: #CBD5E1;
+  --theme-warning: #EA580C;
+  --theme-on-warning: #09090B;
+  --theme-warning-container: #FFEDD5;
+  --theme-on-warning-container: #7C2D12;
+  --theme-success: #1D4ED8;
+  --theme-on-success: #FFFFFF;
+  --theme-success-container: #DBEAFE;
+  --theme-on-success-container: #09090B;
+}
+
+/* Documentary Editorial Hero Gradient Overlay
+ * Darkens the bottom edge heavily for headline contrast while keeping
+ * the golden-hour horizon luminous in the upper-middle frame. */
+.editorial-hero-scrim {
+  background: linear-gradient(
+    to top,
+    rgba(10, 12, 8, 0.92) 0%,
+    rgba(10, 12, 8, 0.35) 55%,
+    rgba(10, 12, 8, 0.6) 100%
+  );
+}
+
+/* Soft Corner Vignette
+ * Pulls viewer focus toward the central field horizon and headline copy. */
+.editorial-vignette {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(10, 12, 8, 0) 38%,
+    rgba(10, 12, 8, 0.68) 100%
+  );
+}
+
+/* Sub-page Full-Bleed Nature Scrim
+ * Lets misty forest/plant photography breathe clearly while keeping light header copy
+ * and floating cards crisp at WCAG AA+ contrast. */
+.editorial-page-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(10, 15, 11, 0.72) 0%,
+    rgba(10, 15, 11, 0.48) 38%,
+    rgba(10, 15, 11, 0.68) 100%
+  );
+}
+
+/* Pure SVG Tileable Film-Grain Overlay
+ * Tiny inline feTurbulence fractal noise at 8% opacity with overlay blend mode
+ * gives documentary depth without downloading any heavy texture image. */
+.editorial-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+  opacity: 0.08;
+  mix-blend-mode: overlay;
+}
+
+/* Warm Off-White Archival Paper Texture (#f4f0e6)
+ * Faint SVG paper-fiber speckle + gentle vertical warmth mimicking print editorial stock. */
+.editorial-paper-texture {
+  background-color: #f4f0e6;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23p)' opacity='0.055'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, rgba(255, 252, 245, 0.4) 0%, rgba(226, 218, 200, 0.25) 100%);
+  background-repeat: repeat, no-repeat;
+  background-size: 220px 220px, 100% 100%;
+}
+
+/* Calm scroll-reveal animation (compositor-only opacity + transform) */
+.editorial-reveal {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.editorial-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Stitch Type Scale Utilities */
+@layer utilities {
+  .text-display-lg {
+    font-size: 40px;
+    line-height: 46px;
+    letter-spacing: -0.5px;
+    font-weight: 700;
+  }
+  .text-display-lg-mobile {
+    font-size: 28px;
+    line-height: 34px;
+    letter-spacing: -0.25px;
+    font-weight: 700;
+  }
+  .text-headline-lg {
+    font-size: 32px;
+    line-height: 38px;
+    letter-spacing: -0.25px;
+    font-weight: 700;
+  }
+  .text-headline-lg-mobile {
+    font-size: 24px;
+    line-height: 30px;
+    letter-spacing: -0.2px;
+    font-weight: 700;
+  }
+  .text-headline-md {
+    font-size: 22px;
+    line-height: 28px;
+    letter-spacing: 0px;
+    font-weight: 600;
+  }
+  .text-title-lg {
+    font-size: 18px;
+    line-height: 24px;
+    letter-spacing: 0px;
+    font-weight: 600;
+  }
+  .text-title-md {
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: 0px;
+    font-weight: 600;
+  }
+  .text-body-lg {
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: 0px;
+    font-weight: 400;
+  }
+  .text-body-md {
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0px;
+    font-weight: 400;
+  }
+  .text-label-lg {
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.1px;
+    font-weight: 600;
+  }
+  .text-label-md {
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.2px;
+    font-weight: 600;
+  }
+  .text-label-sm {
+    font-size: 12px;
+    line-height: 14px;
+    letter-spacing: 0.2px;
+    font-weight: 600;
+  }
+  .text-mono-md {
+    font-size: 13px;
+    line-height: 18px;
+    letter-spacing: 0px;
+    font-weight: 600;
+  }
+}
+
+/* Material Symbols consistency */
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.material-symbols-filled {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Subtle custom scrollbar for horizontal filter bars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* High contrast accessibility preference */
+@media (prefers-contrast: more) {
+  .editorial-grain {
+    display: none;
+  }
+  .editorial-hero-scrim {
+    background: linear-gradient(
+      to top,
+      rgba(5, 7, 4, 0.97) 0%,
+      rgba(5, 7, 4, 0.72) 60%,
+      rgba(5, 7, 4, 0.85) 100%
+    );
+  }
+  .editorial-page-scrim {
+    background: rgba(5, 7, 4, 0.88);
+  }
+  .editorial-paper-texture {
+    background-image: none;
+    background-color: #ffffff;
+  }
+}
+
+/* Motion accessibility preference */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .editorial-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

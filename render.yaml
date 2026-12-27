@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: ideathon-frontend
+    runtime: static
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_URL
+        value: https://ideathon-backend-7gbf.onrender.com
+      - key: VITE_USE_MOCK_BACKEND
+        value: "true"

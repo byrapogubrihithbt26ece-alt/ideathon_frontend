@@ -1,0 +1,414 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agriculture Officer Web Dashboard — CropCycle AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="64e122c6156390fb===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-forest-green': '#1B4332',
+        'warm-harvest-amber': '#D97706',
+        'clean-sage': '#D8F3DC',
+        'off-white': '#F8FAFC',
+        'dark-slate': '#0F172A',
+        'slate-muted': '#334155',
+        'light-primary': '#1B4332',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D8F3DC',
+        'light-on-primary-container': '#092012',
+        'light-secondary': '#D97706',
+        'light-on-secondary': '#0F172A',
+        'light-secondary-container': '#FFEDE3',
+        'light-on-secondary-container': '#4D2600',
+        'light-tertiary': '#274E3D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#CFFBE2',
+        'light-on-tertiary-container': '#002114',
+        'light-surface': '#F8FAFC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF1F3',
+        'light-surface-container': '#E0E3E5',
+        'light-surface-container-high': '#DDE4DE',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#334155',
+        'light-outline': '#5C5F61',
+        'light-outline-variant': '#C4C7C9',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-warning': '#B56100',
+        'light-on-warning': '#060606',
+        'light-warning-container': '#FFEDE3',
+        'light-on-warning-container': '#4D2600',
+        'light-success': '#1B4332',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#D8F3DC',
+        'light-on-success-container': '#092012',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface-container-lowest text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex bg-light-surface-container-lowest">
+
+    <!-- Left Sidebar Navigation (240px) -->
+    <aside class="w-60 shrink-0 min-h-screen bg-light-surface-container-lowest text-light-on-surface flex flex-col justify-between p-gutter-lg border-r border-light-outline-variant">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand Header -->
+        <div class="flex items-center gap-gutter-sm px-gutter-sm pt-gutter-xs">
+          <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">eco</span>
+          </div>
+          <div>
+            <span class="block font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">CropCycle AI</span>
+            <span class="block font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Kathua District HQ</span>
+          </div>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav aria-label="Officer dashboard navigation" class="flex flex-col gap-gutter-xs">
+          <a href="#outbreak-heatmap" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-md rounded bg-light-primary-container text-light-on-primary-container font-label">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">crisis_alert</span>
+            <span data-design-text-token="label-lg">Outbreak Heatmap</span>
+          </a>
+          <a href="#village-alerts" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-md rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications_active</span>
+              <span data-design-text-token="label-lg">Village Alerts</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-[24px] h-6 px-gutter-sm rounded-full bg-light-error text-light-on-error font-mono tabular-nums">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">18</span>
+            </span>
+          </a>
+          <a href="#residue-supply-chain" class="flex items-center gap-gutter-md px-gutter-md py-gutter-md rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">recycling</span>
+            <span data-design-text-token="label-lg">Residue Supply Chain</span>
+          </a>
+          <a href="#fpo-directory" class="flex items-center gap-gutter-md px-gutter-md py-gutter-md rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span>
+            <span data-design-text-token="label-lg">FPO Directory</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Officer Profile Footer -->
+      <div class="pt-gutter-lg border-t border-light-outline-variant flex items-center gap-gutter-sm px-gutter-sm">
+        <div class="w-9 h-9 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center font-label text-label-md shrink-0" data-design-text-token="label-md">HS</div>
+        <div class="min-w-0">
+          <span class="block font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Dr. Harpreet Singh</span>
+          <span class="block font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">District Agri Officer</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Center Canvas: GIS Spread-Prediction Map -->
+    <main class="flex-1 min-w-0 p-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- Top Bar -->
+      <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div>
+          <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">GIS Outbreak &amp; Spread Prediction</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Kathua District • Live Field Sync • Wind Vector NE 14 km/h</p>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-error-container text-light-on-error-container font-label text-label-md" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">pest_control</span>
+            <span>Fall Armyworm</span>
+          </span>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-warning-container text-light-on-warning-container font-label text-label-md" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">grass</span>
+            <span>Parthenium Weed</span>
+          </span>
+        </div>
+      </header>
+
+      <!-- Interactive GPS / GIS Map Canvas -->
+      <section aria-label="Interactive GIS spread-prediction map" class="relative flex-1 min-h-[600px] rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col">
+        <!-- Real Aerial / Satellite GPS Base Map -->
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBfpGn_j3vJ7--y6Z3EQnU7HojHwYuqlViQhWVa-9J_ULvyA-OWoGOOZynjF9DNaIVZ_j1tFYH8MqrygezEf-bzk1mjbRAIbcTCW9bAJ0HuRfjZ2Jgn04YKALUBgns-ysQYe8OKib9ND-0nM9f8AQOy5jAxmSqC6vXjd3I4u5oSxegpFUjjQaR6EFBXG_OE703SyO-KJvIV1-iOfo-0Bu_ae-sOFGit_GJf0bufBAxO34yONsf1tp5wuonRWQ" alt="Satellite GPS map of Kathua agricultural fields and river corridor" class="absolute inset-0 w-full h-full object-cover" data-stitch-original-src="ff30cc75953339b7===../../images/kathua_gps_basemap.jpg">
+
+        <!-- Subtle Cartographic Scrim for High-Contrast Vector Legibility -->
+        <div class="absolute inset-0 bg-light-surface opacity-20 pointer-events-none"></div>
+
+        <!-- SVG GIS Vector & Spread Overlay -->
+        <svg viewBox="0 0 800 580" preserveAspectRatio="xMidYMid slice" class="relative z-10 w-full h-full flex-1 block" role="img" aria-label="Kathua District GIS outbreak map with wind spread vectors">
+          <!-- GPS Lat/Lon Grid -->
+          <g stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="4 4">
+            <line x1="0" y1="145" x2="800" y2="145"></line>
+            <line x1="0" y1="290" x2="800" y2="290"></line>
+            <line x1="0" y1="435" x2="800" y2="435"></line>
+            <line x1="200" y1="0" x2="200" y2="580"></line>
+            <line x1="400" y1="0" x2="400" y2="580"></line>
+            <line x1="600" y1="0" x2="600" y2="580"></line>
+          </g>
+
+          <!-- Village Risk Zones (Polygons) -->
+          <polygon points="150,150 280,130 310,230 190,260" fill="#BA1A1A" fill-opacity="0.24" stroke="#BA1A1A" stroke-width="2.5"></polygon>
+          <polygon points="360,240 510,220 530,340 390,360" fill="#D97706" fill-opacity="0.28" stroke="#D97706" stroke-width="2.5"></polygon>
+          <polygon points="210,360 340,340 360,460 220,470" fill="#1B4332" fill-opacity="0.24" stroke="#D8F3DC" stroke-width="2.5"></polygon>
+
+          <!-- Wind / Weather Spread Vectors (NE 14 km/h) -->
+          <defs>
+            <marker id="wind-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 8 5 L 0 9 z" fill="#FFFFFF"></path>
+            </marker>
+            <marker id="spread-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 8 5 L 0 9 z" fill="#D97706"></path>
+            </marker>
+          </defs>
+
+          <g stroke="#D97706" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#spread-arrow)">
+            <line x1="230" y1="195" x2="395" y2="270"></line>
+            <line x1="445" y1="290" x2="565" y2="355"></line>
+          </g>
+
+          <g stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.9" marker-end="url(#wind-arrow)">
+            <line x1="90" y1="110" x2="145" y2="138"></line>
+            <line x1="590" y1="110" x2="645" y2="138"></line>
+            <line x1="110" y1="470" x2="165" y2="498"></line>
+          </g>
+
+          <!-- Outbreak Cluster 1: Nagri Parole (Fall Armyworm) -->
+          <g class="village-node cursor-pointer" data-village="Nagri Parole" data-threat="Fall Armyworm • 11 Farms" data-risk="High Risk • 48h Spread">
+            <circle cx="230" cy="195" r="30" fill="#BA1A1A" fill-opacity="0.28"></circle>
+            <circle cx="230" cy="195" r="12" fill="#BA1A1A" stroke="#FFFFFF" stroke-width="3"></circle>
+            <rect x="168" y="152" width="124" height="24" rx="12" fill="#FFFFFF" fill-opacity="0.95" stroke="#BA1A1A" stroke-width="1.5"></rect>
+            <text x="230" y="168" text-anchor="middle" fill="#0F172A" font-family="Instrument Sans, sans-serif" font-size="12" font-weight="600">Nagri Parole (11)</text>
+          </g>
+
+          <!-- Outbreak Cluster 2: Barnoti (Parthenium Weed) -->
+          <g class="village-node cursor-pointer" data-village="Barnoti" data-threat="Parthenium Weed • 7 Plots" data-risk="Amber Zone • Wind Corridor">
+            <circle cx="445" cy="290" r="28" fill="#D97706" fill-opacity="0.3"></circle>
+            <circle cx="445" cy="290" r="12" fill="#D97706" stroke="#FFFFFF" stroke-width="3"></circle>
+            <rect x="398" y="248" width="94" height="24" rx="12" fill="#FFFFFF" fill-opacity="0.95" stroke="#D97706" stroke-width="1.5"></rect>
+            <text x="445" y="264" text-anchor="middle" fill="#0F172A" font-family="Instrument Sans, sans-serif" font-size="12" font-weight="600">Barnoti (7)</text>
+          </g>
+
+          <!-- Safe Zone Cluster 3: Hiranagar (Verified Clean) -->
+          <g class="village-node cursor-pointer" data-village="Hiranagar" data-threat="Verified Clean Residue • 142 t" data-risk="Low Risk • Biomass Ready">
+            <circle cx="285" cy="410" r="24" fill="#1B4332" fill-opacity="0.25"></circle>
+            <circle cx="285" cy="410" r="11" fill="#1B4332" stroke="#FFFFFF" stroke-width="3"></circle>
+            <rect x="225" y="368" width="120" height="24" rx="12" fill="#FFFFFF" fill-opacity="0.95" stroke="#1B4332" stroke-width="1.5"></rect>
+            <text x="285" y="384" text-anchor="middle" fill="#0F172A" font-family="Instrument Sans, sans-serif" font-size="12" font-weight="600">Hiranagar (Clean)</text>
+          </g>
+
+          <!-- Cluster 4: Lakhanpur -->
+          <g class="village-node cursor-pointer" data-village="Lakhanpur" data-threat="Paper Mill Collection Hub" data-risk="Active Pickup Corridor">
+            <circle cx="575" cy="365" r="11" fill="#274E3D" stroke="#FFFFFF" stroke-width="3"></circle>
+            <rect x="520" y="324" width="110" height="24" rx="12" fill="#FFFFFF" fill-opacity="0.95" stroke="#274E3D" stroke-width="1.5"></rect>
+            <text x="575" y="340" text-anchor="middle" fill="#0F172A" font-family="Instrument Sans, sans-serif" font-size="12" font-weight="600">Lakhanpur Hub</text>
+          </g>
+        </svg>
+
+        <!-- Top-Left GPS Coordinate & Layer Pill -->
+        <div class="absolute top-4 left-4 z-20 flex flex-wrap items-center gap-gutter-sm">
+          <div class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-surface-container-lowest border border-light-outline-variant shadow-sm">
+            <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">gps_fixed</span>
+            <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">32.3865° N, 75.5180° E</span>
+          </div>
+          <div class="inline-flex items-center rounded bg-light-surface-container-lowest border border-light-outline-variant p-0.5 shadow-sm">
+            <span class="px-gutter-sm py-0.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm" data-design-text-token="label-sm">Satellite</span>
+            <span class="px-gutter-sm py-0.5 font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Terrain</span>
+          </div>
+        </div>
+
+        <!-- Top-Right GPS Navigation Controls (Compass, Zoom, My Location) -->
+        <div class="absolute top-4 right-4 z-20 flex flex-col gap-gutter-sm">
+          <div class="w-10 h-10 rounded bg-light-surface-container-lowest border border-light-outline-variant flex flex-col items-center justify-center shadow-sm" title="North">
+            <span class="material-symbols-outlined text-[18px] text-light-error" aria-hidden="true">explore</span>
+            <span class="font-mono text-label-sm text-light-on-surface" data-design-text-token="label-sm">N</span>
+          </div>
+          <div class="flex flex-col rounded bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden shadow-sm">
+            <button type="button" aria-label="Zoom in" class="w-10 h-10 flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-low border-b border-light-outline-variant">
+              <span class="material-symbols-outlined text-[20px]">add</span>
+            </button>
+            <button type="button" aria-label="Zoom out" class="w-10 h-10 flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-low border-b border-light-outline-variant">
+              <span class="material-symbols-outlined text-[20px]">remove</span>
+            </button>
+            <button type="button" aria-label="Center on district GPS" class="w-10 h-10 flex items-center justify-center text-light-primary hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-[20px]">my_location</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Floating GIS Inspector Pill (Bottom-Left of Map) -->
+        <div class="absolute bottom-4 left-4 z-20 max-w-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md shadow-sm">
+          <div>
+            <span id="gis-village" class="block font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Nagri Parole</span>
+            <span id="gis-threat" class="block font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Fall Armyworm • 11 Farms</span>
+          </div>
+          <span id="gis-risk" class="px-gutter-md py-gutter-xs rounded-full bg-light-error-container text-light-on-error-container font-label text-label-md shrink-0" data-design-text-token="label-md">High Risk • 48h Spread</span>
+        </div>
+
+        <!-- Bottom-Right GPS Scale Bar -->
+        <div class="absolute bottom-4 right-4 z-20 px-gutter-md py-gutter-xs rounded bg-light-surface-container-lowest border border-light-outline-variant flex items-center gap-gutter-sm shadow-sm">
+          <span class="font-mono text-label-sm text-light-on-surface tabular-nums" data-design-text-token="label-sm">0</span>
+          <span class="w-16 h-1.5 border-x-2 border-b-2 border-light-on-surface block" aria-hidden="true"></span>
+          <span class="font-mono text-label-sm text-light-on-surface tabular-nums" data-design-text-token="label-sm">5 km</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- Right Panel: Real-time Metrics & Broadcast Village Alert -->
+    <aside class="w-[340px] shrink-0 min-h-screen bg-light-surface-container-lowest border-l border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+
+      <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">District Telemetry</h2>
+
+      <!-- Real-Time Metrics -->
+      <div class="flex flex-col gap-gutter-md">
+        <!-- Metric 1: Active Outbreaks -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-light-error-container border border-light-error p-gutter-lg flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-light-on-error-container" data-design-text-token="label-md">Active Outbreaks</span>
+            <span class="material-symbols-outlined text-[20px] text-light-on-error-container" aria-hidden="true">crisis_alert</span>
+          </div>
+          <span class="font-display text-display-lg text-light-on-error-container tabular-nums" data-design-text-token="display-lg">18</span>
+          <span class="font-body text-body-md text-light-on-error-container" data-design-text-token="body-md">11 Fall Armyworm • 7 Parthenium</span>
+        </article>
+
+        <!-- Metric 2: Tons of Clean Residue Available -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-light-primary-container border border-light-primary p-gutter-lg flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-light-on-primary-container" data-design-text-token="label-md">Tons of Clean Residue Available</span>
+            <span class="material-symbols-outlined text-[20px] text-light-on-primary-container" aria-hidden="true">verified</span>
+          </div>
+          <span class="font-display text-display-lg text-light-on-primary-container tabular-nums" data-design-text-token="display-lg">428 t</span>
+          <span class="font-body text-body-md text-light-on-primary-container" data-design-text-token="body-md">Verified Clean • Ready for Pickup</span>
+        </article>
+
+        <!-- Metric 3: Stubble Burning Prevented -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Stubble Burning Prevented</span>
+            <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">eco</span>
+          </div>
+          <span class="font-display text-display-lg text-light-primary tabular-nums" data-design-text-token="display-lg">1,240 t</span>
+          <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">84% Diverted to Biomass &amp; Compost</span>
+        </article>
+      </div>
+
+      <!-- Broadcast Village Alert Action Panel -->
+      <section aria-label="Broadcast Village Alert" class="rounded-md bg-light-warning-container border border-light-secondary p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[22px] text-light-on-warning-container" aria-hidden="true">campaign</span>
+          <h3 class="font-title text-title-lg text-light-on-warning-container" data-design-text-token="title-lg">Broadcast Village Alert</h3>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <label for="target-village" class="font-label text-label-md text-light-on-warning-container" data-design-text-token="label-md">Target Cluster</label>
+          <select id="target-village" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md px-gutter-md py-gutter-sm">
+            <option>Nagri Parole + Barnoti (Wind Corridor)</option>
+            <option>Hiranagar Block</option>
+            <option>All Kathua High-Risk Villages</option>
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <label for="alert-advisory" class="font-label text-label-md text-light-on-warning-container" data-design-text-token="label-md">Voice + SMS Advisory</label>
+          <select id="alert-advisory" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md px-gutter-md py-gutter-sm">
+            <option>Fall Armyworm Containment + Biogas Routing</option>
+            <option>Parthenium Weed Clearing Drive</option>
+          </select>
+        </div>
+
+        <button id="broadcast-btn" data-component-id="button-warning-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg py-gutter-md rounded bg-light-secondary text-light-on-secondary font-label hover:bg-light-warning hover:text-light-on-warning transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">campaign</span>
+          <span id="broadcast-label" data-design-text-token="label-lg">Broadcast Village Alert</span>
+        </button>
+      </section>
+
+    </aside>
+  </div>
+
+  <script>
+    (function () {
+      document.querySelectorAll('.village-node').forEach(function (node) {
+        node.addEventListener('click', function () {
+          document.getElementById('gis-village').textContent = node.getAttribute('data-village');
+          document.getElementById('gis-threat').textContent = node.getAttribute('data-threat');
+          document.getElementById('gis-risk').textContent = node.getAttribute('data-risk');
+        });
+      });
+
+      var bBtn = document.getElementById('broadcast-btn');
+      var bLabel = document.getElementById('broadcast-label');
+      bBtn.addEventListener('click', function () {
+        bLabel.textContent = 'Alert Sent to 342 Farmers (HI / PA)';
+      });
+    })();
+  </script>
+
+
+</body></html>

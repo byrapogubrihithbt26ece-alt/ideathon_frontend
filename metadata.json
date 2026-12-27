@@ -1,0 +1,6 @@
+{
+  "name": "CropCycle AI",
+  "description": "Offline-ready crop pest diagnosis, post-harvest residue routing, quick residue marketplace, and district GIS outbreak dashboard for Kathua, J&K.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
