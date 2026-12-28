@@ -11,7 +11,7 @@ import {
   Language,
   LANGUAGE_OPTIONS,
 } from '../data/cropData';
-import type { AuthFlowStep, RegisterPayload } from '../types/auth';
+import type { AuthFlowStep, RegisterPayload, UserRole } from '../types/auth';
 import {
   buildRegisterPayload,
   formatDisplayPhone,
@@ -108,6 +108,7 @@ export function PhoneLoginFlow({
   const [resendMessage, setResendMessage] = useState<string | null>(null);
 
   const [name, setName] = useState('');
+  const [role, setRole] = useState<UserRole>('farmer');
   const [language, setLanguage] = useState<Language>('en');
   const [localError, setLocalError] = useState<string | null>(null);
 
@@ -182,14 +183,13 @@ export function PhoneLoginFlow({
   const handleRegisterSubmit = (e: FormEvent) => {
     e.preventDefault();
     onClearError();
-    // Self-signup always defaults to "farmer". Officers and buyers are admin-provisioned.
-    const validationErr = validateRegistrationForm({ name, role: 'farmer', language });
+    const validationErr = validateRegistrationForm({ name, role, language });
     if (validationErr) {
       setLocalError(validationErr);
       return;
     }
     setLocalError(null);
-    onRegister(buildRegisterPayload(name, 'farmer', language, phoneNumber));
+    onRegister(buildRegisterPayload(name, role, language, phoneNumber));
   };
 
   return (
@@ -539,10 +539,41 @@ export function PhoneLoginFlow({
                   />
                 </label>
 
-                <p className="rounded-md border border-[#1B4332]/20 bg-[#e8f6ea]/70 px-3.5 py-2.5 text-xs text-[#1B4332] leading-relaxed">
-                  New accounts are registered as <strong>Farmer</strong> accounts by default.
-                  Officer and Residue Buyer accounts are created by your district administrator.
-                </p>
+                <fieldset className="flex flex-col gap-1.5">
+                  <legend className="text-xs font-semibold text-[#343f36] mb-1">
+                    Select your role
+                  </legend>
+                  <div className="grid grid-cols-3 gap-2">
+                    {(
+                      [
+                        { id: 'farmer', label: 'Farmer' },
+                        { id: 'buyer', label: 'Buyer' },
+                        { id: 'officer', label: 'Officer' },
+                      ] as const
+                    ).map((opt) => {
+                      const active = role === opt.id;
+                      return (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() => {
+                            setRole(opt.id);
+                            setLocalError(null);
+                            onClearError();
+                          }}
+                          className={`min-h-[44px] px-3 rounded-md border text-xs font-semibold transition-colors cursor-pointer ${
+                            active
+                              ? 'bg-[#1B4332] text-[#f4f0e6] border-[#1B4332]'
+                              : 'bg-white text-[#111813] border-[#111813]/20 hover:border-[#111813]'
+                          }`}
+                        >
+                          {opt.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </fieldset>
 
                 <fieldset className="flex flex-col gap-1.5">
                   <legend className="text-xs font-semibold text-[#343f36] mb-1">

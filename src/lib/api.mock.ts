@@ -662,6 +662,7 @@ export async function mockRegisterDefaultFarmer(input: {
   name: string;
   phoneNumber: string;
   language: User['language'];
+  role?: Role;
   village?: string;
   district?: string;
 }): Promise<User> {
@@ -670,11 +671,12 @@ export async function mockRegisterDefaultFarmer(input: {
   const existing = store.users.find((u) => u.phoneNumber === input.phoneNumber);
   if (existing) return existing;
 
+  const chosenRole: Role = input.role || 'farmer';
   const newUser: User = {
-    id: `farmer-${Date.now()}`,
+    id: `${chosenRole}-${Date.now()}`,
     name: input.name.trim(),
     phoneNumber: input.phoneNumber,
-    role: 'farmer',
+    role: chosenRole,
     language: input.language,
     district: input.district || 'Kathua',
     village: input.village || 'Nagri Parole',

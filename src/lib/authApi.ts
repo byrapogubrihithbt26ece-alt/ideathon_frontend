@@ -182,11 +182,10 @@ export async function registerUserWithBackend(
   firebaseIdToken: string,
 ): Promise<RegisterResponse> {
   if (USE_MOCK_BACKEND) {
-    // Server-simulated rule: self-signup ALWAYS creates a "farmer" account.
-    // Officer and buyer roles are admin-provisioned only.
     const user = await mockRegisterDefaultFarmer({
       name: payload.name,
       phoneNumber: payload.phoneNumber,
+      role: payload.role,
       language: payload.language,
     });
     return { user };
