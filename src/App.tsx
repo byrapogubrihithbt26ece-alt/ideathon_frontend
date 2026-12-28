@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Command, Shield, Sparkles } from 'lucide-react';
+import { ArrowUp, Command, Moon, Shield, Sparkles, Sun } from 'lucide-react';
 import { CommandPalette, type CommandItem } from './components/platform/CommandPalette';
 import { OnboardingTour } from './components/platform/OnboardingTour';
 import { PlatformConsole } from './components/platform/PlatformConsole';
@@ -860,10 +860,41 @@ function PlatformShell() {
   const { navigate } = useAuth();
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [consoleOpen, setConsoleOpen] = useState(false);
+  const [showScrollTop, setShowScrollTop] = useState(false);
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    if (typeof window === 'undefined') return 'light';
+    const saved = window.localStorage.getItem('cropcycle_theme');
+    if (saved === 'dark' || saved === 'light') return saved;
+    return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  });
   const [tourOpen, setTourOpen] = useState(() => {
     if (typeof window === 'undefined') return false;
     return window.localStorage.getItem('cropcycle_onboarding_done') !== '1';
   });
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (theme === 'dark') {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+    try {
+      window.localStorage.setItem('cropcycle_theme', theme);
+    } catch {
+      // Ignore storage errors
+    }
+  }, [theme]);
+
+  const toggleTheme = useCallback(() => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  }, []);
+
+  useEffect(() => {
+    const onScroll = () => setShowScrollTop(window.scrollY > 320);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -878,24 +909,48 @@ function PlatformShell() {
 
   const commands = useMemo<CommandItem[]>(
     () => [
+      { id: 'theme', label: theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode', group: 'Appearance', description: 'Toggle dark/light theme across the entire app', action: toggleTheme },
       { id: 'console', label: 'Open Platform Security & Ops Console', group: 'Platform', shortcut: 'Shield', description: 'Firewall, DDoS, SSRF, mTLS, Encryption, Signed URLs, Queues, SSE', action: () => setConsoleOpen(true) },
       { id: 'tour', label: 'Start Onboarding Tour', group: 'Help', description: 'Interactive walkthrough of key features', action: () => setTourOpen(true) },
       { id: 'home', label: 'Go to Home', group: 'Navigation', action: () => navigate('/') },
       { id: 'farmer', label: 'Open Farmer Portal', group: 'Navigation', action: () => navigate('/farmer') },
       { id: 'buyer', label: 'Open Buyer Portal', group: 'Navigation', action: () => navigate('/buyer') },
       { id: 'officer', label: 'Open Officer Portal', group: 'Navigation', action: () => navigate('/officer') },
+      { id: 'top', label: 'Scroll to Top', group: 'Navigation', action: () => window.scrollTo({ top: 0, behavior: 'smooth' }) },
     ],
-    [navigate],
+    [navigate, theme, toggleTheme],
   );
 
   return (
     <>
-      <div className="fixed bottom-5 right-5 z-[90] flex items-center gap-2">
+      <div className="glass-dock fixed bottom-5 right-5 z-[90] flex items-center gap-1.5 rounded-full border border-slate-200/80 bg-white/85 p-1.5 shadow-xl dark:border-emerald-900/60 dark:bg-[#111a17]/85">
+        {showScrollTop && (
+          <Tooltip label="Back to Top">
+            <button
+              type="button"
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              className="flex h-9 w-9 items-center justify-center rounded-full text-slate-600 transition hover:bg-slate-100 hover:text-emerald-600 dark:text-emerald-200 dark:hover:bg-emerald-950"
+              aria-label="Back to Top"
+            >
+              <ArrowUp className="h-4 w-4" />
+            </button>
+          </Tooltip>
+        )}
+        <Tooltip label={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}>
+          <button
+            type="button"
+            onClick={toggleTheme}
+            className="flex h-9 w-9 items-center justify-center rounded-full text-slate-700 transition hover:bg-slate-100 dark:text-amber-300 dark:hover:bg-emerald-950"
+            aria-label={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+          >
+            {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+          </button>
+        </Tooltip>
         <Tooltip label="Start Onboarding Tour">
           <button
             type="button"
             onClick={() => setTourOpen(true)}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-amber-500 shadow-lg transition hover:scale-105 hover:bg-amber-50"
+            className="flex h-9 w-9 items-center justify-center rounded-full text-amber-500 transition hover:bg-amber-50 dark:hover:bg-amber-950/50"
             aria-label="Start Onboarding Tour"
           >
             <Sparkles className="h-4 w-4" />
@@ -905,7 +960,7 @@ function PlatformShell() {
           <button
             type="button"
             onClick={() => setPaletteOpen(true)}
-            className="inline-flex h-10 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 text-xs font-semibold text-slate-700 shadow-lg transition hover:scale-105 hover:bg-slate-50"
+            className="inline-flex h-9 items-center gap-1.5 rounded-full bg-slate-100 px-3 text-xs font-semibold text-slate-700 transition hover:bg-slate-200 dark:bg-[#1b2b25] dark:text-emerald-100 dark:hover:bg-[#233730]"
             aria-label="Open Command Palette"
           >
             <Command className="h-3.5 w-3.5" />
@@ -916,10 +971,11 @@ function PlatformShell() {
           <button
             type="button"
             onClick={() => setConsoleOpen(true)}
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-900 text-emerald-400 shadow-lg transition hover:scale-105 hover:bg-slate-800"
+            className="relative flex h-9 w-9 items-center justify-center rounded-full bg-emerald-700 text-white shadow-md transition hover:scale-105 hover:bg-emerald-600 dark:bg-emerald-500 dark:text-slate-950"
             aria-label="Open Platform Security & Ops Console"
           >
             <Shield className="h-4 w-4" />
+            <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-white bg-emerald-400 animate-pulse dark:border-[#111a17]" />
           </button>
         </Tooltip>
       </div>

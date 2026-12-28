@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   /* Core Stitch Brand & Natural Editorial Tokens */
@@ -324,4 +325,105 @@
     opacity: 1 !important;
     transform: none !important;
   }
+}
+
+/* ============================================================================
+ * Dark Mode Theme Tokens & Visual Polish
+ * ============================================================================ */
+:root {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+  --theme-primary: #34D399;
+  --theme-on-primary: #062118;
+  --theme-primary-container: #064E3B;
+  --theme-on-primary-container: #D1FAE5;
+  --theme-secondary: #FBBF24;
+  --theme-on-secondary: #1C1917;
+  --theme-secondary-container: #451A03;
+  --theme-on-secondary-container: #FEF3C7;
+  --theme-surface: #0B1210;
+  --theme-surface-container-lowest: #111A17;
+  --theme-surface-container-low: #15211D;
+  --theme-surface-container: #1B2B25;
+  --theme-surface-container-high: #233730;
+  --theme-on-surface: #ECFDF5;
+  --theme-on-surface-variant: #A7B9B1;
+  --theme-outline: #4B6359;
+  --theme-outline-variant: #2A3F36;
+  --theme-success: #34D399;
+  --theme-on-success: #062118;
+  --theme-success-container: #064E3B;
+  --theme-on-success-container: #D1FAE5;
+}
+
+.dark body {
+  background-color: #0b1210;
+  color: #ecfdf5;
+}
+
+/* Smooth theme & hover transitions */
+html,
+body {
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+/* Subtle dark-mode inversion safety for generic white cards */
+.dark .bg-white:not(.keep-light) {
+  background-color: #111a17 !important;
+  color: #ecfdf5;
+}
+
+.dark .bg-slate-50 {
+  background-color: #15211d !important;
+}
+
+.dark .bg-slate-100 {
+  background-color: #1b2b25 !important;
+}
+
+.dark .border-slate-200,
+.dark .border-slate-100 {
+  border-color: #243830 !important;
+}
+
+.dark .text-slate-900 {
+  color: #f0fdf4 !important;
+}
+
+.dark .text-slate-700,
+.dark .text-slate-600 {
+  color: #b7c9c1 !important;
+}
+
+.dark .text-slate-500,
+.dark .text-slate-400 {
+  color: #8ca39a !important;
+}
+
+/* Refined thin scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(16, 185, 129, 0.55);
+}
+
+/* Subtle glass surface helper */
+.glass-dock {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
